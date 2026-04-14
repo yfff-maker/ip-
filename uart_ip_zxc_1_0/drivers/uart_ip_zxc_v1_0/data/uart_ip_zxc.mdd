@@ -1,0 +1,10 @@
+
+
+OPTION psf_version = 2.1;
+
+BEGIN DRIVER uart_ip_zxc
+	OPTION supported_peripherals = (uart_ip_zxc);
+	OPTION copyfiles = all;
+	OPTION VERSION = 1.0;
+	OPTION NAME = uart_ip_zxc;
+END DRIVER
