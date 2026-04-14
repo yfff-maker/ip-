@@ -12,12 +12,14 @@
 // 回环测试: 将 uart_tx_pin 连接到 uart_rx_pin 即可
 // ============================================================
 module uart_top #(
-    parameter integer CLK_FRE     = 50,   // 系统时钟频率 (MHz)
-    parameter integer DATA_BITS   = 8,    // 数据位宽
-    parameter integer PARITY_TYPE = 1,    // 0=无校验 1=奇校验 2=偶校验
-    parameter integer BAUD_RATE   = 9600, // 波特率
-    parameter integer STOP_BITS   = 1,    // 停止位数
-    parameter integer FIFO_DEPTH  = 8     // TX/RX FIFO 深度
+    parameter integer CLK_FRE      = 50,   // 系统时钟频率 (MHz)
+    parameter integer DATA_BITS    = 8,    // 数据位宽
+    parameter integer PARITY_TYPE  = 1,    // 0=无校验 1=奇校验 2=偶校验
+    parameter integer BAUD_RATE    = 9600, // 波特率
+    parameter integer STOP_BITS    = 1,    // 停止位数
+    parameter integer TX_FIFO_DEPTH = 4,   // TX FIFO 深度
+    parameter integer RX_FIFO_DEPTH = 4,   // RX FIFO 深度
+    parameter integer WAIT_BITS    = 8     // RX 数据等待超时（单位：波特率位数）
 )(
     input  wire                   clk,
     input  wire                   rstn,
@@ -51,7 +53,7 @@ wire tx_fifo_rd_en = uart_tx_ready && !tx_fifo_empty;
 
 fifo #(
     .WIDTH  (DATA_BITS),
-    .LENGTH (FIFO_DEPTH)
+    .LENGTH (TX_FIFO_DEPTH)
 ) u_tx_fifo (
     .clk   (clk),
     .rstn  (rstn),
@@ -117,7 +119,7 @@ wire rx_fifo_wr_en = rx_data_valid && rx_ready;
 
 fifo #(
     .WIDTH  (DATA_BITS),
-    .LENGTH (FIFO_DEPTH)
+    .LENGTH (RX_FIFO_DEPTH)
 ) u_rx_fifo (
     .clk   (clk),
     .rstn  (rstn),

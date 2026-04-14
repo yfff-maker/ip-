@@ -4,11 +4,14 @@
 	module uart_ip_zxc_v1_0_S00_AXI #
 	(
 		// Users to add parameters here
-		parameter integer CLK_FRE     = 50,
-		parameter integer BAUD_RATE   = 9600,
-		parameter integer PARITY_TYPE = 0,
-		parameter integer STOP_BITS   = 1,
-		parameter integer FIFO_DEPTH  = 8,
+		parameter integer UART_CLK_FRE        = 50,
+		parameter integer UART_BAUD_RATE      = 9600,
+		parameter integer UART_PARITY_TYPE    = 0,
+		parameter integer UART_STOP_BITS      = 1,
+		parameter integer UART_DATA_BITS      = 8,
+		parameter integer UART_TX_BUFFER_SIZE = 4,
+		parameter integer UART_RX_BUFFER_SIZE = 4,
+		parameter integer UART_WAIT_BITS      = 8,
 		// User parameters ends
 		// Do not modify the parameters beyond this line
 
@@ -21,6 +24,7 @@
 		// Users to add ports here
 		output wire uart_tx_pin,
 		input  wire uart_rx_pin,
+		output wire uart_rx_avail,   // RX FIFO 非空指示，可接 PS 中断或用于轮询
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -421,6 +425,9 @@
 	wire        rx_fifo_empty;
 	wire [31:0] rx_fifo_count;
 
+	// RX FIFO 非空指示
+	assign uart_rx_avail = ~rx_fifo_empty;
+
 	// REG0 写 → tx_fifo_din + tx_fifo_wr_en 单拍脉冲
 	assign tx_fifo_din  = slv_reg0[7:0];
 	assign tx_fifo_wr_en = slv_reg_wren &&
@@ -432,12 +439,14 @@
 
 	// uart_top 实例化
 	uart_top #(
-	    .CLK_FRE     (CLK_FRE),
-	    .DATA_BITS   (8),
-	    .PARITY_TYPE (PARITY_TYPE),
-	    .BAUD_RATE   (BAUD_RATE),
-	    .STOP_BITS   (STOP_BITS),
-	    .FIFO_DEPTH  (FIFO_DEPTH)
+	    .CLK_FRE        (UART_CLK_FRE),
+	    .DATA_BITS      (UART_DATA_BITS),
+	    .PARITY_TYPE    (UART_PARITY_TYPE),
+	    .BAUD_RATE      (UART_BAUD_RATE),
+	    .STOP_BITS      (UART_STOP_BITS),
+	    .TX_FIFO_DEPTH  (UART_TX_BUFFER_SIZE),
+	    .RX_FIFO_DEPTH  (UART_RX_BUFFER_SIZE),
+	    .WAIT_BITS      (UART_WAIT_BITS)
 	) u_uart_top (
 	    .clk          (S_AXI_ACLK),
 	    .rstn         (S_AXI_ARESETN),

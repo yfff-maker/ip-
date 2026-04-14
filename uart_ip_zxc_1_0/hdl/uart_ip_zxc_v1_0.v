@@ -4,11 +4,14 @@
 	module uart_ip_zxc_v1_0 #
 	(
 		// Users to add parameters here
-		parameter integer CLK_FRE     = 50,
-		parameter integer BAUD_RATE   = 9600,
-		parameter integer PARITY_TYPE = 0,
-		parameter integer STOP_BITS   = 1,
-		parameter integer FIFO_DEPTH  = 8,
+		parameter integer UART_CLK_FRE        = 50,
+		parameter integer UART_BAUD_RATE      = 9600,
+		parameter integer UART_PARITY_TYPE    = 0,
+		parameter integer UART_STOP_BITS      = 1,
+		parameter integer UART_DATA_BITS      = 8,
+		parameter integer UART_TX_BUFFER_SIZE = 4,
+		parameter integer UART_RX_BUFFER_SIZE = 4,
+		parameter integer UART_WAIT_BITS      = 8,
 		// User parameters ends
 		// Do not modify the parameters beyond this line
 
@@ -21,6 +24,7 @@
 		// Users to add ports here
 		output wire uart_tx_pin,
 		input  wire uart_rx_pin,
+		output wire uart_rx_avail,   // RX FIFO 非空指示，可接 PS 中断或用于轮询
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -50,16 +54,20 @@
 	);
 // Instantiation of Axi Bus Interface S00_AXI
 	uart_ip_zxc_v1_0_S00_AXI # (
-		.CLK_FRE     (CLK_FRE),
-		.BAUD_RATE   (BAUD_RATE),
-		.PARITY_TYPE (PARITY_TYPE),
-		.STOP_BITS   (STOP_BITS),
-		.FIFO_DEPTH  (FIFO_DEPTH),
-		.C_S_AXI_DATA_WIDTH(C_S00_AXI_DATA_WIDTH),
-		.C_S_AXI_ADDR_WIDTH(C_S00_AXI_ADDR_WIDTH)
+		.UART_CLK_FRE        (UART_CLK_FRE),
+		.UART_BAUD_RATE      (UART_BAUD_RATE),
+		.UART_PARITY_TYPE    (UART_PARITY_TYPE),
+		.UART_STOP_BITS      (UART_STOP_BITS),
+		.UART_DATA_BITS      (UART_DATA_BITS),
+		.UART_TX_BUFFER_SIZE (UART_TX_BUFFER_SIZE),
+		.UART_RX_BUFFER_SIZE (UART_RX_BUFFER_SIZE),
+		.UART_WAIT_BITS      (UART_WAIT_BITS),
+		.C_S_AXI_DATA_WIDTH  (C_S00_AXI_DATA_WIDTH),
+		.C_S_AXI_ADDR_WIDTH  (C_S00_AXI_ADDR_WIDTH)
 	) uart_ip_zxc_v1_0_S00_AXI_inst (
-		.uart_tx_pin (uart_tx_pin),
-		.uart_rx_pin (uart_rx_pin),
+		.uart_tx_pin   (uart_tx_pin),
+		.uart_rx_pin   (uart_rx_pin),
+		.uart_rx_avail (uart_rx_avail),
 		.S_AXI_ACLK(s00_axi_aclk),
 		.S_AXI_ARESETN(s00_axi_aresetn),
 		.S_AXI_AWADDR(s00_axi_awaddr),
