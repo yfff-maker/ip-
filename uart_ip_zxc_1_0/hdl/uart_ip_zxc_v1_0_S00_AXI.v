@@ -429,7 +429,8 @@
 	assign uart_rx_avail = ~rx_fifo_empty;
 
 	// REG0 写 → tx_fifo_din + tx_fifo_wr_en 单拍脉冲
-	assign tx_fifo_din  = slv_reg0[7:0];
+	// 直接用 S_AXI_WDATA 而非 slv_reg0，避免因 slv_reg0 非阻塞赋值导致写入数据偏移一拍
+	assign tx_fifo_din  = S_AXI_WDATA[7:0];
 	assign tx_fifo_wr_en = slv_reg_wren &&
 	    (axi_awaddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] == 2'h0);
 
