@@ -1,0 +1,16 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Mon Apr 27 21:00:51 2026
+# Process ID: 28848
+# Current directory: C:/Users/zhai_/Desktop/uart_ip_zxc/ip_repo
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent16244 C:\Users\zhai_\Desktop\uart_ip_zxc\ip_repo\edit_uart_ip_zxc_v1_0.xpr
+# Log file: C:/Users/zhai_/Desktop/uart_ip_zxc/ip_repo/vivado.log
+# Journal file: C:/Users/zhai_/Desktop/uart_ip_zxc/ip_repo\vivado.jou
+# Running On: TT_Thinkbook16, OS: Windows, CPU Frequency: 3686 MHz, CPU Physical cores: 16, Host memory: 33752 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/zhai_/Desktop/uart_ip_zxc/ip_repo/edit_uart_ip_zxc_v1_0.xpr
+update_compile_order -fileset sources_1

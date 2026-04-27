@@ -3,19 +3,19 @@
 // ============================================================
 // uart_top: TX FIFO + uart_tx + uart_rx + RX FIFO
 //
-// 数据流（发送方向）:
-//   外部写入 tx_fifo_din → TX FIFO → uart_tx → uart_tx_pin
+// 数据流（发�?�方向）:
+//   外部写入 tx_fifo_din �? TX FIFO �? uart_tx �? uart_tx_pin
 //
-// 数据流（接收方向）:
-//   uart_rx_pin → uart_rx → RX FIFO → 外部读取 rx_fifo_dout
+// 数据流（接收方向�?:
+//   uart_rx_pin �? uart_rx �? RX FIFO �? 外部读取 rx_fifo_dout
 //
-// 回环测试: 将 uart_tx_pin 连接到 uart_rx_pin 即可
+// 回环测试: �? uart_tx_pin 连接�? uart_rx_pin 即可
 // ============================================================
 module uart_top #(
-    parameter integer CLK_FRE      = 50,   // 系统时钟频率 (MHz)
+    parameter integer CLK_FRE      = 100,   // 系统时钟频率 (MHz)
     parameter integer DATA_BITS    = 8,    // 数据位宽
-    parameter integer PARITY_TYPE  = 1,    // 0=无校验 1=奇校验 2=偶校验
-    parameter integer BAUD_RATE    = 9600, // 波特率
+    parameter integer PARITY_TYPE  = 1,    // 0=无校�? 1=奇校�? 2=偶校�?
+    parameter integer BAUD_RATE    = 9600, // 波特�?
     parameter integer STOP_BITS    = 1,    // 停止位数
     parameter integer TX_FIFO_DEPTH = 4,   // TX FIFO 深度
     parameter integer RX_FIFO_DEPTH = 4,   // RX FIFO 深度
@@ -24,18 +24,18 @@ module uart_top #(
     input  wire                   clk,
     input  wire                   rstn,
 
-    // ── TX FIFO 写接口（用户把要发的字节推进来）──
+    // �?�? TX FIFO 写接口（用户把要发的字节推进来）�?�?
     input  wire                   tx_fifo_wr_en,
     input  wire [DATA_BITS-1 : 0] tx_fifo_din,
     output wire                   tx_fifo_full,
 
-    // ── RX FIFO 读接口（用户从这里取收到的字节）──
+    // �?�? RX FIFO 读接口（用户从这里取收到的字节）�?�?
     input  wire                   rx_fifo_rd_en,
     output wire [DATA_BITS-1 : 0] rx_fifo_dout,
     output wire                   rx_fifo_empty,
     output wire [31 : 0]          rx_fifo_count,
 
-    // ── UART 串行引脚 ──
+    // �?�? UART 串行引脚 �?�?
     output wire                   uart_tx_pin,
     input  wire                   uart_rx_pin
 );
@@ -47,7 +47,7 @@ wire                   tx_fifo_empty;
 wire [DATA_BITS-1 : 0] tx_fifo_dout;
 wire [31 : 0]          tx_fifo_count_unused;
 
-// uart_tx 空闲且 FIFO 非空时，弹出一条数据
+// uart_tx 空闲�? FIFO 非空时，弹出�?条数�?
 wire uart_tx_ready;
 wire tx_fifo_rd_en = uart_tx_ready && !tx_fifo_empty;
 
@@ -68,7 +68,7 @@ fifo #(
 
 // ============================================================
 // UART TX
-// tx_data_valid = !tx_fifo_empty：只要 FIFO 有数据就告知 TX 可以发
+// tx_data_valid = !tx_fifo_empty：只�? FIFO 有数据就告知 TX 可以�?
 // uart_tx_ready 高电平时 TX 处于 IDLE，可以接受新数据
 // ============================================================
 uart_tx #(
@@ -113,7 +113,7 @@ uart_rx #(
 
 // ============================================================
 // RX FIFO
-// 握手成立（rx_data_valid && rx_ready）时写入 FIFO，同一拍完成
+// 握手成立（rx_data_valid && rx_ready）时写入 FIFO，同�?拍完�?
 // ============================================================
 wire rx_fifo_wr_en = rx_data_valid && rx_ready;
 

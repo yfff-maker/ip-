@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(xargs stat *)"
+      "Bash(xargs stat *)",
+      "Bash(python3 *)"
     ]
   }
 }

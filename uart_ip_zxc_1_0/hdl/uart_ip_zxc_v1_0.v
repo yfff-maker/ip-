@@ -4,7 +4,7 @@
 	module uart_ip_zxc_v1_0 #
 	(
 		// Users to add parameters here
-		parameter integer UART_CLK_FRE        = 50,
+		parameter integer UART_CLK_FRE        = 100,
 		parameter integer UART_BAUD_RATE      = 9600,
 		parameter integer UART_PARITY_TYPE    = 0,
 		parameter integer UART_STOP_BITS      = 1,
@@ -24,7 +24,7 @@
 		// Users to add ports here
 		output wire uart_tx_pin,
 		input  wire uart_rx_pin,
-		output wire uart_rx_avail,   // RX FIFO 非空指示，可接 PS 中断或用于轮询
+		output wire uart_rx_avail,   // RX FIFO 非空指示，可�? PS 中断或用于轮�?
 		// User ports ends
 		// Do not modify the ports beyond this line
 

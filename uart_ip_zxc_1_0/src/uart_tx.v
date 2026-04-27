@@ -2,7 +2,7 @@
 
 module uart_tx
 #(
-    parameter integer CLK_FRE     = 50,    // system clock frequency in MHz, default = 50
+    parameter integer CLK_FRE     = 100,    // system clock frequency in MHz, default = 50
     parameter integer DATA_BITS   = 8,     // data width in bits, default = 8
     parameter integer PARITY_TYPE = 1,     // 校验类型：0-无校验，1-奇校验，2-偶校验
     parameter integer BAUD_RATE   = 9600,  // UART baud rate
@@ -23,7 +23,7 @@ localparam START   = 3'b001;                        // 起始位状态
 localparam DATA    = 3'b010;                        // 数据发送状态
 localparam PARITY  = 3'b011;                        // 校验位计算与发送状态
 localparam STOP    = 3'b100;                        // 停止位状态
-localparam integer CYCLE = CLK_FRE * 1000000 / BAUD_RATE; // 一个比特周期对应的时钟周期数（MHZ,先进行单位换算）
+localparam integer CYCLE =( CLK_FRE * 1000000 / BAUD_RATE); // 一个比特周期对应的时钟周期数（MHZ,先进行单位换算）
 localparam integer CYCLE_WIDTH = $clog2(CYCLE);   // 波特率计数器宽度
 
 reg               [2:0] current_state;

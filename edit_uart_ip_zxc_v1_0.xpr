@@ -47,6 +47,7 @@
     <Option Name="ActiveSimSet" Val="sim_1"/>
     <Option Name="DefaultLib" Val="xil_defaultlib"/>
     <Option Name="ProjectType" Val="Default"/>
+    <Option Name="IPRepoPath" Val="$PPRDIR/uart_ip_zxc_1_0"/>
     <Option Name="IPRepoPath" Val="$PPRDIR/../../../../Users/zhai_/Desktop/ip_repo/uart_ip_zxc_1_0"/>
     <Option Name="IPOutputRepo" Val="$PCACHEDIR/ip"/>
     <Option Name="IPDefaultOutputPath" Val="$PGENDIR/sources_1"/>
@@ -105,14 +106,14 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/uart_ip_zxc_1_0/src/uart_top.v">
+      <File Path="$PPRDIR/uart_ip_zxc_1_0/src/uart_tx.v">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/uart_ip_zxc_1_0/src/uart_tx.v">
+      <File Path="$PPRDIR/uart_ip_zxc_1_0/src/uart_top.v">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -121,8 +122,8 @@
       </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
-        <Option Name="TopModule" Val="uart_ip_zxc_v1_0"/>
-        <Option Name="TopRTLFile" Val="$PPRDIR/../../../../Users/zhai_/Desktop/ip_repo/uart_ip_zxc_1_0/hdl/uart_ip_zxc_v1_0.v"/>
+        <Option Name="TopModule" Val="uart_top"/>
+        <Option Name="TopAutoSet" Val="TRUE"/>
       </Config>
     </FileSet>
     <FileSet Name="constrs_1" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">

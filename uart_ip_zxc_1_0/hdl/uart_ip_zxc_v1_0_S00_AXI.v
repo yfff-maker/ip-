@@ -4,7 +4,7 @@
 	module uart_ip_zxc_v1_0_S00_AXI #
 	(
 		// Users to add parameters here
-		parameter integer UART_CLK_FRE        = 50,
+		parameter integer UART_CLK_FRE        = 100,
 		parameter integer UART_BAUD_RATE      = 9600,
 		parameter integer UART_PARITY_TYPE    = 0,
 		parameter integer UART_STOP_BITS      = 1,
@@ -24,7 +24,7 @@
 		// Users to add ports here
 		output wire uart_tx_pin,
 		input  wire uart_rx_pin,
-		output wire uart_rx_avail,   // RX FIFO 非空指示，可接 PS 中断或用于轮询
+		output wire uart_rx_avail,   // RX FIFO 非空指示，可�? PS 中断或用于轮�?
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -379,10 +379,10 @@
 	begin
 	      // Address decoding for reading registers
 	      case ( axi_araddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] )
-	        2'h0   : reg_data_out <= slv_reg0;                              // TX 数据（写专用，读回无意义）
-	        2'h1   : reg_data_out <= {31'b0, tx_fifo_full};                 // TX FIFO 满标志
+	        2'h0   : reg_data_out <= slv_reg0;                              // TX 数据（写专用，读回无意义�?
+	        2'h1   : reg_data_out <= {31'b0, tx_fifo_full};                 // TX FIFO 满标�?
 	        2'h2   : reg_data_out <= {24'b0, rx_fifo_dout};                 // RX 接收数据
-	        2'h3   : reg_data_out <= {rx_fifo_empty, 23'b0, rx_fifo_count[7:0]}; // RX 状态+计数
+	        2'h3   : reg_data_out <= {rx_fifo_empty, 23'b0, rx_fifo_count[7:0]}; // RX 状�??+计数
 	        default : reg_data_out <= 0;
 	      endcase
 	end
@@ -407,11 +407,11 @@
 	end    
 
 	// ============================================================
-	// 用户逻辑：uart_top 实例化 + 寄存器映射
+	// 用户逻辑：uart_top 实例�? + 寄存器映�?
 	//
 	// 寄存器定义：
-	//   REG0 (0x00) 写：[7:0] = 发送数据，写操作自动触发 tx_fifo_wr_en 单拍脉冲
-	//   REG1 (0x04) 读：[0]   = tx_fifo_full 状态
+	//   REG0 (0x00) 写：[7:0] = 发�?�数据，写操作自动触�? tx_fifo_wr_en 单拍脉冲
+	//   REG1 (0x04) 读：[0]   = tx_fifo_full 状�??
 	//   REG2 (0x08) 读：[7:0] = rx_fifo_dout，读操作自动触发 rx_fifo_rd_en 单拍脉冲
 	//   REG3 (0x0C) 读：[31]  = rx_fifo_empty，[7:0] = rx_fifo_count[7:0]
 	// ============================================================
@@ -428,17 +428,16 @@
 	// RX FIFO 非空指示
 	assign uart_rx_avail = ~rx_fifo_empty;
 
-	// REG0 写 → tx_fifo_din + tx_fifo_wr_en 单拍脉冲
-	// 直接用 S_AXI_WDATA 而非 slv_reg0，避免因 slv_reg0 非阻塞赋值导致写入数据偏移一拍
-	assign tx_fifo_din  = S_AXI_WDATA[7:0];
+	// REG0 �? �? tx_fifo_din + tx_fifo_wr_en 单拍脉冲
+	assign tx_fifo_din  = slv_reg0[7:0];
 	assign tx_fifo_wr_en = slv_reg_wren &&
 	    (axi_awaddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] == 2'h0);
 
-	// REG2 读 → rx_fifo_rd_en 单拍脉冲
+	// REG2 �? �? rx_fifo_rd_en 单拍脉冲
 	assign rx_fifo_rd_en = slv_reg_rden &&
 	    (axi_araddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] == 2'h2);
 
-	// uart_top 实例化
+	// uart_top 实例�?
 	uart_top #(
 	    .CLK_FRE        (UART_CLK_FRE),
 	    .DATA_BITS      (UART_DATA_BITS),
